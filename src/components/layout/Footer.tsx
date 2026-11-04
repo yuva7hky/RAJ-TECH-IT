@@ -7,9 +7,9 @@ export const Footer: React.FC = () => {
   return (
     <footer className="relative bg-white border-t border-[#DCE7F1] pt-16 pb-12 overflow-hidden text-[#526477] text-sm mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#DCE7F1]">
-          
+
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="inline-block">
@@ -19,7 +19,7 @@ export const Footer: React.FC = () => {
                 className="h-11 sm:h-13 w-auto max-w-[240px] object-contain"
               />
             </Link>
-            
+
             <p className="text-[#526477] text-xs sm:text-sm leading-relaxed max-w-sm">
               Handcrafted enterprise software engineering agency creating modern web applications, AI platforms, workflow automation, and custom UI/UX design.
             </p>
@@ -144,11 +144,11 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href="mailto:ajayarun177@gmail.com"
+                href="mailto:rajtechit.01@gmail.com"
                 className="flex items-center gap-2.5 text-[#102A43] hover:text-[#0878F9] hover:bg-blue-50/50 transition-colors p-2.5 rounded-xl bg-[#F8FAFD] border border-[#DCE7F1] truncate"
               >
                 <Mail className="w-4 h-4 text-[#0878F9] shrink-0" />
-                <span className="truncate">ajayarun177@gmail.com</span>
+                <span className="truncate">rajtechit.01@gmail.com</span>
               </a>
 
               <a

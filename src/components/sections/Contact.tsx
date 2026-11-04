@@ -6,7 +6,7 @@ import { Button } from '../UI/Button';
 
 const COMPANY_PHONE = '+91 9442812481';
 const COMPANY_PHONE_RAW = '9442812481';
-const COMPANY_EMAIL = 'ajayarun177@gmail.com';
+const COMPANY_EMAIL = 'rajtechit.01@gmail.com';
 const WHATSAPP_BASE_URL = `https://wa.me/91${COMPANY_PHONE_RAW}`;
 
 export const Contact: React.FC = () => {
@@ -124,7 +124,7 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="relative py-16 sm:py-24 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0878F9] font-mono text-xs font-semibold">
@@ -141,11 +141,11 @@ export const Contact: React.FC = () => {
 
         {/* Contact Grid: Left Contact Info, Right Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
+
           {/* Left Direct Contact Column (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
             <GlassCard className="p-8 space-y-6 border-[#DCE7F1]">
-              
+
               <div>
                 <span className="text-xs font-mono font-bold text-[#0878F9] uppercase tracking-wider block mb-1">
                   Raj Tech IT
@@ -170,7 +170,7 @@ export const Contact: React.FC = () => {
 
               {/* Direct Active Contact Links */}
               <div className="space-y-3 pt-2">
-                
+
                 {/* WhatsApp Hotline */}
                 <a
                   href={WHATSAPP_BASE_URL}
@@ -235,7 +235,7 @@ export const Contact: React.FC = () => {
           {/* Right Project Inquiry Form (7 Cols) */}
           <div className="lg:col-span-7">
             <GlassCard className="p-6 sm:p-10 border-[#DCE7F1]">
-              
+
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div>
                   <h2 className="font-display font-bold text-xl sm:text-2xl text-[#102A43]">
@@ -261,9 +261,8 @@ export const Contact: React.FC = () => {
                         setFormData({ ...formData, name: e.target.value });
                         if (errors.name) setErrors({ ...errors, name: '' });
                       }}
-                      className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${
-                        errors.name ? 'border-rose-500 focus:border-rose-500' : ''
-                      }`}
+                      className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${errors.name ? 'border-rose-500 focus:border-rose-500' : ''
+                        }`}
                     />
                     {errors.name && (
                       <p className="text-[11px] font-mono text-rose-600 flex items-center gap-1 mt-1">
@@ -302,9 +301,8 @@ export const Contact: React.FC = () => {
                         setFormData({ ...formData, email: e.target.value });
                         if (errors.email) setErrors({ ...errors, email: '' });
                       }}
-                      className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${
-                        errors.email ? 'border-rose-500 focus:border-rose-500' : ''
-                      }`}
+                      className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${errors.email ? 'border-rose-500 focus:border-rose-500' : ''
+                        }`}
                     />
                     {errors.email && (
                       <p className="text-[11px] font-mono text-rose-600 flex items-center gap-1 mt-1">
@@ -326,9 +324,8 @@ export const Contact: React.FC = () => {
                         setFormData({ ...formData, phone: e.target.value });
                         if (errors.phone) setErrors({ ...errors, phone: '' });
                       }}
-                      className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${
-                        errors.phone ? 'border-rose-500 focus:border-rose-500' : ''
-                      }`}
+                      className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${errors.phone ? 'border-rose-500 focus:border-rose-500' : ''
+                        }`}
                     />
                     {errors.phone && (
                       <p className="text-[11px] font-mono text-rose-600 flex items-center gap-1 mt-1">
@@ -409,9 +406,8 @@ export const Contact: React.FC = () => {
                       setFormData({ ...formData, message: e.target.value });
                       if (errors.message) setErrors({ ...errors, message: '' });
                     }}
-                    className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${
-                      errors.message ? 'border-rose-500 focus:border-rose-500' : ''
-                    }`}
+                    className={`clay-input w-full px-4 py-3 rounded-xl text-sm ${errors.message ? 'border-rose-500 focus:border-rose-500' : ''
+                      }`}
                   />
                   {errors.message && (
                     <p className="text-[11px] font-mono text-rose-600 flex items-center gap-1 mt-1">
