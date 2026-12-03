@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Phone, MessageSquare, X } from 'lucide-react';
+import { SITE_CONFIG } from '../../config/siteConfig';
 
 export const FloatingContact: React.FC = () => {
   const [open, setOpen] = useState(false);
@@ -20,29 +21,27 @@ export const FloatingContact: React.FC = () => {
           </div>
 
           <div className="space-y-2 text-xs font-mono">
-            {/* WhatsApp Direct Option */}
             <a
-              href="https://wa.me/919442812481"
+              href={SITE_CONFIG.WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 transition-all font-semibold"
             >
               <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>WhatsApp: 9442812481</span>
+              <span>WhatsApp: {SITE_CONFIG.CONTACT_PHONE_RAW}</span>
             </a>
 
-            {/* Direct Phone Option */}
             <a
-              href="tel:+919442812481"
+              href={`tel:${SITE_CONFIG.CONTACT_PHONE.replace(/\s+/g, '')}`}
               className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F8FAFD] border border-[#DCE7F1] text-[#102A43] hover:border-[#BFDBFE] hover:text-[#0878F9] hover:bg-blue-50/50 transition-all font-semibold"
             >
               <Phone className="w-4 h-4 text-[#0878F9] shrink-0" />
-              <span>+91 9442812481</span>
+              <span>{SITE_CONFIG.CONTACT_PHONE}</span>
             </a>
           </div>
 
           <p className="text-[10px] text-[#526477] text-center">
-            Founder: YUVARAJ.M • Response SLA: &lt; 2h
+            Founder: {SITE_CONFIG.FOUNDER_NAME} • Response SLA: {SITE_CONFIG.RESPONSE_SLA}
           </p>
         </div>
       ) : (

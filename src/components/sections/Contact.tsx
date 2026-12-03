@@ -3,11 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, Send, ShieldCheck, Clock, DollarSign, User, Building, MessageSquare, AlertCircle, X, Layers, Copy, Check, ExternalLink } from 'lucide-react';
 import { GlassCard } from '../UI/GlassCard';
 import { Button } from '../UI/Button';
+import { InstagramIcon } from '../UI/SocialIcons';
+import { SITE_CONFIG } from '../../config/siteConfig';
 
-const COMPANY_PHONE = '+91 9442812481';
-const COMPANY_PHONE_RAW = '9442812481';
-const COMPANY_EMAIL = 'rajtechit.01@gmail.com';
-const WHATSAPP_BASE_URL = `https://wa.me/91${COMPANY_PHONE_RAW}`;
+const COMPANY_PHONE = SITE_CONFIG.CONTACT_PHONE;
+const COMPANY_PHONE_RAW = SITE_CONFIG.CONTACT_PHONE_RAW;
+const COMPANY_EMAIL = SITE_CONFIG.CONTACT_EMAIL;
+const WHATSAPP_BASE_URL = SITE_CONFIG.WHATSAPP_URL;
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -217,6 +219,24 @@ export const Contact: React.FC = () => {
                     <div className="text-[11px] font-mono text-[#526477] uppercase font-semibold">Official Email</div>
                     <div className="text-sm font-mono font-bold text-[#102A43] group-hover:text-[#0878F9] transition-colors truncate">
                       {COMPANY_EMAIL}
+                    </div>
+                  </div>
+                </a>
+
+                {/* Instagram Handle Link */}
+                <a
+                  href={SITE_CONFIG.SOCIAL.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-[#F8FAFD] border border-[#DCE7F1] hover:border-[#BFDBFE] hover:bg-blue-50/50 transition-all group"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-blue-100 text-[#0878F9] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <InstagramIcon className="w-5 h-5" />
+                  </div>
+                  <div className="truncate">
+                    <div className="text-[11px] font-mono text-[#526477] uppercase font-semibold">Instagram Reels &amp; Updates</div>
+                    <div className="text-sm font-mono font-bold text-[#102A43] group-hover:text-[#0878F9] transition-colors truncate">
+                      {SITE_CONFIG.SOCIAL.instagramHandle}
                     </div>
                   </div>
                 </a>

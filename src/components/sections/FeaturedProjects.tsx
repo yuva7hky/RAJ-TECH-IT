@@ -1,51 +1,82 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Monitor, Sparkles, CheckCircle2 } from 'lucide-react';
-import { PROJECTS_DATA, type ProjectItem } from '../../data/projects';
+import { ExternalLink, Monitor, Sparkles, CheckCircle2, Globe } from 'lucide-react';
+import { PROJECTS_DATA, type ProjectItem, type ProjectBadgeType } from '../../data/projects';
 import { GlassCard } from '../UI/GlassCard';
 import { Button } from '../UI/Button';
 
-export const FeaturedProjects: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState('All');
-  const filters = ['All', ...Array.from(new Set(PROJECTS_DATA.map((p) => p.category)))];
+const TYPE_FILTERS: Array<'All' | ProjectBadgeType> = [
+  'All',
+  'Web App',
+  'Client Demo',
+  'Freelance Project',
+];
 
-  const filteredProjects = activeFilter === 'All'
-    ? PROJECTS_DATA
-    : PROJECTS_DATA.filter((p) => p.category === activeFilter);
+function getBadgeStyle(projectType: ProjectBadgeType): string {
+  switch (projectType) {
+    case 'Web App':
+      return 'text-cyan-700 bg-cyan-50 border-cyan-200';
+    case 'Client Demo':
+      return 'text-indigo-700 bg-indigo-50 border-indigo-200';
+    case 'Freelance Project':
+    default:
+      return 'text-[#0878F9] bg-blue-50 border-blue-200';
+  }
+}
+
+export const FeaturedProjects: React.FC = () => {
+  const [activeFilter, setActiveFilter] = useState<'All' | ProjectBadgeType>('All');
+
+  const filteredProjects =
+    activeFilter === 'All'
+      ? PROJECTS_DATA
+      : PROJECTS_DATA.filter((p) => p.projectType === activeFilter);
 
   return (
     <section id="projects" className="relative py-16 sm:py-24 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0878F9] font-mono text-xs font-semibold">
             <Monitor className="w-3.5 h-3.5" />
-            <span>Featured Digital Solutions</span>
+            <span>Apps, Subdomains &amp; Client Showcase</span>
           </div>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#102A43]">
-            Handcrafted Enterprise <span className="text-gradient-blue">Showcase</span>
-          </h2>
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#102A43]">
+            Web Apps, Demos &amp; <span className="text-gradient-blue">Client Projects</span>
+          </h1>
           <p className="text-[#526477] text-sm sm:text-base leading-relaxed">
-            Explore live production software platforms built by Raj Tech IT for real-world clients.
+            Explore live interactive web applications hosted on <code className="font-mono text-[#0878F9] bg-blue-50 px-1.5 py-0.5 rounded">*.rajtechit.in</code> subdomains, custom client builds, and production-ready demos.
           </p>
         </div>
 
         {/* Filter Tabs */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {filters.map((filter) => (
-            <button
-              key={filter}
-              onClick={() => setActiveFilter(filter)}
-              className={`px-4 sm:px-5 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-200 cursor-pointer ${
-                activeFilter === filter
-                  ? 'clay-btn-primary'
-                  : 'bg-white text-[#526477] border border-[#DCE7F1] hover:text-[#0878F9] hover:bg-[#F8FAFD]'
-              }`}
-            >
-              {filter}
-            </button>
-          ))}
+          {TYPE_FILTERS.map((filter) => {
+            const count =
+              filter === 'All'
+                ? PROJECTS_DATA.length
+                : PROJECTS_DATA.filter((p) => p.projectType === filter).length;
+            return (
+              <button
+                key={filter}
+                onClick={() => setActiveFilter(filter)}
+                className={`px-4 sm:px-5 py-2 rounded-xl text-xs font-mono font-bold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
+                  activeFilter === filter
+                    ? 'clay-btn-primary'
+                    : 'bg-white text-[#526477] border border-[#DCE7F1] hover:text-[#0878F9] hover:bg-[#F8FAFD]'
+                }`}
+              >
+                <span>{filter}</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-md text-[10px] ${
+                    activeFilter === filter ? 'bg-white/20 text-white' : 'bg-[#F4F8FC] text-[#526477]'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* Real Projects Cards Stack */}
@@ -56,32 +87,44 @@ export const FeaturedProjects: React.FC = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
+              transition={{ duration: 0.5, delay: Math.min(idx * 0.08, 0.25) }}
             >
               <GlassCard className="p-6 sm:p-8 lg:p-10 border-[#DCE7F1] group shadow-[0_4px_20px_rgba(16,42,67,0.04)] hover:shadow-[0_12px_32px_rgba(8,120,249,0.08)] transition-all">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                  
                   {/* Left Column: Project Info & Badges (6 Cols) */}
                   <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
-                    
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-xs font-mono text-[#0878F9] bg-blue-50 border border-blue-200 px-3.5 py-1 rounded-full uppercase tracking-wider font-bold">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`text-xs font-mono border px-3.5 py-1 rounded-full uppercase tracking-wider font-bold ${getBadgeStyle(
+                          project.projectType
+                        )}`}
+                      >
+                        {project.projectType}
+                      </span>
+                      <span className="text-xs font-mono text-[#526477] bg-[#F8FAFD] border border-[#DCE7F1] px-3 py-1 rounded-full font-semibold">
                         {project.category}
                       </span>
                       <span className="text-[11px] font-mono text-emerald-700 flex items-center gap-1.5 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 font-bold">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        LIVE PRODUCTION
+                        LIVE
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#102A43] mb-1 group-hover:text-[#0878F9] transition-colors">
+                      <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#102A43] mb-1 group-hover:text-[#0878F9] transition-colors">
                         {project.title}
-                      </h3>
+                      </h2>
                       <p className="text-xs sm:text-sm text-[#06B6D4] font-mono font-semibold">
                         {project.subtitle}
                       </p>
                     </div>
+
+                    {project.subdomainBadge && (
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50/70 border border-blue-200 text-xs font-mono text-[#0878F9] font-semibold">
+                        <Globe className="w-3.5 h-3.5 shrink-0" />
+                        <span>Subdomain: {project.subdomainBadge}</span>
+                      </div>
+                    )}
 
                     <p className="text-[#526477] text-xs sm:text-sm leading-relaxed">
                       {project.description}
@@ -103,8 +146,12 @@ export const FeaturedProjects: React.FC = () => {
                     <div className="grid grid-cols-3 gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl bg-[#F8FAFD] border border-[#DCE7F1] text-center">
                       {project.metrics.map((m) => (
                         <div key={m.label}>
-                          <div className="font-display font-black text-base sm:text-lg text-[#0878F9]">{m.value}</div>
-                          <div className="text-[10px] text-[#526477] uppercase tracking-wider font-semibold">{m.label}</div>
+                          <div className="font-display font-black text-base sm:text-lg text-[#0878F9]">
+                            {m.value}
+                          </div>
+                          <div className="text-[10px] text-[#526477] uppercase tracking-wider font-semibold">
+                            {m.label}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -118,7 +165,9 @@ export const FeaturedProjects: React.FC = () => {
                         className="inline-block"
                       >
                         <Button size="md" icon={<ExternalLink className="w-4 h-4" />}>
-                          Visit Live Website ↗
+                          {project.projectType === 'Web App'
+                            ? 'Launch Web App'
+                            : 'Visit Live Website'}
                         </Button>
                       </a>
                     </div>
@@ -127,7 +176,6 @@ export const FeaturedProjects: React.FC = () => {
                   {/* Right Column: Screenshot Preview OR Interactive Code Snippet (6 Cols) */}
                   <div className="lg:col-span-6 relative order-1 lg:order-2">
                     <div className="rounded-2xl bg-[#F8FAFD] border border-[#DCE7F1] p-2.5 sm:p-3.5 shadow-md overflow-hidden group-hover:scale-[1.01] transition-transform duration-300">
-                      
                       {/* Browser Top Navigation Header */}
                       <div className="px-3.5 py-2.5 bg-white rounded-xl border border-[#E2EBF4] flex items-center justify-between shadow-xs mb-3">
                         <div className="flex items-center gap-1.5">
@@ -139,7 +187,7 @@ export const FeaturedProjects: React.FC = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[11px] font-mono text-[#0878F9] font-semibold truncate max-w-[190px] sm:max-w-[240px] hover:underline flex items-center gap-1"
+                          className="text-[11px] font-mono text-[#0878F9] font-semibold truncate max-w-[190px] sm:max-w-[260px] hover:underline flex items-center gap-1"
                           title="Open live website in new tab"
                         >
                           <span>{project.liveUrl.replace('https://', '')}</span>
@@ -150,7 +198,6 @@ export const FeaturedProjects: React.FC = () => {
 
                       {/* Display Mode: Screenshot vs Code Snippet */}
                       {project.previewImage ? (
-                        /* Responsive Website Screenshot Display */
                         <a
                           href={project.liveUrl}
                           target="_blank"
@@ -164,7 +211,6 @@ export const FeaturedProjects: React.FC = () => {
                             loading="lazy"
                             className="w-auto h-auto max-h-[380px] sm:max-h-[460px] max-w-full rounded-lg shadow-sm object-contain mx-auto transition-transform duration-300 group-hover/img:scale-[1.02]"
                           />
-                          {/* Hover action badge */}
                           <div className="absolute inset-0 bg-[#0878F9]/10 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 flex items-center justify-center rounded-xl">
                             <span className="bg-white/95 text-[#0878F9] font-mono text-xs font-bold px-3.5 py-2 rounded-full shadow-lg border border-blue-100 flex items-center gap-2">
                               <span>Visit Live Website</span>
@@ -173,7 +219,6 @@ export const FeaturedProjects: React.FC = () => {
                           </div>
                         </a>
                       ) : (
-                        /* Mockup Preview Visual Body with Code Snippet */
                         <div className="p-4 sm:p-5 font-mono text-xs text-[#102A43] bg-gradient-to-br from-blue-50/40 via-white to-cyan-50/30 rounded-xl border border-[#E2EBF4] flex flex-col justify-between gap-4">
                           <div className="p-4 rounded-xl bg-white border border-[#DCE7F1] shadow-xs">
                             <div className="text-[10px] text-[#0878F9] font-bold mb-1.5 flex items-center gap-1.5">
@@ -188,7 +233,9 @@ export const FeaturedProjects: React.FC = () => {
                           <div className="p-3 rounded-xl bg-white border border-[#DCE7F1] flex items-center justify-between">
                             <span className="text-[11px] text-[#526477] flex items-center gap-2">
                               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                              Active Netlify / Vercel Edge Cluster
+                              {project.subdomainBadge
+                                ? `Subdomain Route: ${project.subdomainBadge}`
+                                : 'Active Vercel / Netlify Edge Cluster'}
                             </span>
                             <a
                               href={project.liveUrl}
@@ -202,16 +249,13 @@ export const FeaturedProjects: React.FC = () => {
                           </div>
                         </div>
                       )}
-
                     </div>
                   </div>
-
                 </div>
               </GlassCard>
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );

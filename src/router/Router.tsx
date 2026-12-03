@@ -5,11 +5,14 @@ export type RoutePath =
   | '/about'
   | '/services'
   | '/projects'
+  | '/guides'
   | '/process'
   | '/tech-stack'
   | '/founder'
   | '/pricing'
-  | '/contact';
+  | '/contact'
+  | '/privacy-policy'
+  | '/terms';
 
 interface RouterContextType {
   currentPath: string;
@@ -21,8 +24,7 @@ const RouterContext = createContext<RouterContextType | null>(null);
 
 function getPathFromLocation(): string {
   if (typeof window === 'undefined') return '/';
-  
-  // Support hash routing fallback if loaded via hash (e.g. /#/projects)
+
   const hash = window.location.hash;
   if (hash && hash.startsWith('#/')) {
     const hashPath = hash.slice(1).split('?')[0].split('#')[0];
@@ -35,7 +37,8 @@ function getPathFromLocation(): string {
 
 function normalizePath(path: string): string {
   if (!path || path === '') return '/';
-  const clean = path.replace(/\/+$/, '');
+  const withoutQuery = path.split('?')[0].split('#')[0];
+  const clean = withoutQuery.replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
 }
 
@@ -58,34 +61,36 @@ export const Router: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     };
   }, []);
 
-  const navigate = useCallback((to: string, options?: { replace?: boolean }) => {
-    const targetPath = normalizePath(to);
+  const navigate = useCallback(
+    (to: string, options?: { replace?: boolean }) => {
+      const targetPath = normalizePath(to);
 
-    // If already on the route, simply scroll to top
-    if (targetPath === currentPath) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    try {
-      if (options?.replace) {
-        window.history.replaceState({}, '', targetPath);
-      } else {
-        window.history.pushState({}, '', targetPath);
+      if (targetPath === currentPath) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
       }
-    } catch {
-      // In restricted environments where pushState fails, fall back to hash
-      window.location.hash = `#${targetPath}`;
-    }
 
-    setCurrentPath(targetPath);
-    window.scrollTo(0, 0);
-  }, [currentPath]);
+      try {
+        if (options?.replace) {
+          window.history.replaceState({}, '', to);
+        } else {
+          window.history.pushState({}, '', to);
+        }
+      } catch {
+        window.location.hash = `#${targetPath}`;
+      }
+
+      setCurrentPath(targetPath);
+      window.scrollTo(0, 0);
+    },
+    [currentPath]
+  );
 
   const isActive = useCallback(
     (path: string) => {
       const normalized = normalizePath(path);
-      return currentPath === normalized;
+      if (normalized === '/') return currentPath === '/';
+      return currentPath === normalized || currentPath.startsWith(`${normalized}/`);
     },
     [currentPath]
   );
@@ -131,12 +136,10 @@ export const Link: React.FC<LinkProps> = ({
   onClick,
   ...rest
 }) => {
-  const { currentPath, navigate } = useRouter();
-  const targetPath = normalizePath(to);
-  const isCurrent = currentPath === targetPath;
+  const { isActive, navigate } = useRouter();
+  const isCurrent = isActive(to);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Let browser handle special clicks (Cmd, Ctrl, Shift, middle click, etc.)
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }

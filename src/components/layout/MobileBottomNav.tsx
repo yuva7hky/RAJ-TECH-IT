@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Home, Briefcase, User, Tag } from 'lucide-react';
+import { Home, Briefcase, BookOpen, Tag } from 'lucide-react';
 import { useRouter } from '../../router/Router';
 
 interface NavItem {
@@ -23,10 +23,10 @@ const NAV_ITEMS: NavItem[] = [
     icon: Briefcase,
   },
   {
-    name: 'Founder',
-    path: '/founder',
-    sectionId: 'founder',
-    icon: User,
+    name: 'Guides',
+    path: '/guides',
+    sectionId: 'guides',
+    icon: BookOpen,
   },
   {
     name: 'Pricing',
@@ -37,12 +37,11 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export const MobileBottomNav: React.FC = () => {
-  const { currentPath, navigate } = useRouter();
+  const { currentPath, isActive, navigate } = useRouter();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
 
-  // Monitor visible sections via IntersectionObserver
   useEffect(() => {
-    const sectionIds = ['hero', 'projects', 'founder', 'pricing'];
+    const sectionIds = ['hero', 'projects', 'guides', 'pricing'];
     const observedElements: HTMLElement[] = [];
 
     sectionIds.forEach((id) => {
@@ -76,18 +75,14 @@ export const MobileBottomNav: React.FC = () => {
     };
   }, [currentPath]);
 
-  // Determine active status for each nav item
   const isItemActive = (item: NavItem): boolean => {
-    // 1. If an observed section matching this item is intersecting
     if (activeSectionId && item.sectionId === activeSectionId) {
       return true;
     }
-    // 2. If no matching section is intersecting, match route
-    if (!activeSectionId && currentPath === item.path) {
+    if (!activeSectionId && isActive(item.path)) {
       return true;
     }
-    // 3. Fallback: on this item's route and no other target section is active
-    if (currentPath === item.path) {
+    if (isActive(item.path)) {
       const otherSectionIsActive = NAV_ITEMS.some(
         (other) => other.sectionId !== item.sectionId && other.sectionId === activeSectionId
       );
@@ -99,11 +94,10 @@ export const MobileBottomNav: React.FC = () => {
   };
 
   const handleNavClick = (item: NavItem) => {
-    // 1. If already on the item's page, scroll smoothly to section or top
     if (currentPath === item.path) {
       const el = document.getElementById(item.sectionId);
       if (el) {
-        const navbarOffset = 72; // Account for fixed/sticky mobile navbar height
+        const navbarOffset = 72;
         const elementPosition = el.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = Math.max(0, elementPosition - navbarOffset);
         window.scrollTo({
@@ -116,7 +110,6 @@ export const MobileBottomNav: React.FC = () => {
       return;
     }
 
-    // 2. If target section exists on current DOM, scroll to it
     const el = document.getElementById(item.sectionId);
     if (el && currentPath === '/') {
       const navbarOffset = 72;
@@ -129,7 +122,6 @@ export const MobileBottomNav: React.FC = () => {
       return;
     }
 
-    // 3. Otherwise navigate to the route
     navigate(item.path);
   };
 
@@ -155,7 +147,6 @@ export const MobileBottomNav: React.FC = () => {
               aria-label={item.name}
               aria-current={active ? 'page' : undefined}
             >
-              {/* Icon with active soft background pill */}
               <div
                 className={`flex items-center justify-center w-10 h-7 rounded-full transition-all duration-200 ${
                   active
@@ -170,7 +161,6 @@ export const MobileBottomNav: React.FC = () => {
                 />
               </div>
 
-              {/* Text label underneath */}
               <span
                 className={`text-[10px] min-[360px]:text-[11px] font-sans tracking-tight transition-colors duration-200 mt-0.5 leading-tight ${
                   active
@@ -181,7 +171,6 @@ export const MobileBottomNav: React.FC = () => {
                 {item.name}
               </span>
 
-              {/* Active dot indicator */}
               {active && (
                 <span
                   className="absolute -top-0.5 w-1 h-1 rounded-full bg-[#0878F9] animate-pulse"

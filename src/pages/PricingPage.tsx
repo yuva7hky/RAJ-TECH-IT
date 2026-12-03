@@ -4,10 +4,17 @@ import { FAQ } from '../components/sections/FAQ';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { Link } from '../router/Router';
 import { Button } from '../components/UI/Button';
+import { SEOHead } from '../components/seo/SEOHead';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const PricingPage: React.FC = () => {
   return (
     <div className="space-y-12 pb-16">
+      <SEOHead
+        title={`Transparent Web Development Pricing (INR) — ${SITE_CONFIG.SITE_NAME}`}
+        description="Compare clear INR pricing packages for starter websites, business platforms, e-commerce stores, and custom SaaS web applications at RajTechIT."
+        path="/pricing"
+      />
       
       {/* 1. Transparent Pricing Plans (INR) */}
       <Pricing />

@@ -3,10 +3,17 @@ import { FeaturedProjects } from '../components/sections/FeaturedProjects';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from '../router/Router';
 import { Button } from '../components/UI/Button';
+import { SEOHead } from '../components/seo/SEOHead';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const ProjectsPage: React.FC = () => {
   return (
     <div className="space-y-12 pb-16">
+      <SEOHead
+        title={`Projects, Web Apps & Client Demos Showcase — ${SITE_CONFIG.SITE_NAME}`}
+        description="Browse live interactive web apps, retail e-commerce platforms, and client demos built by RajTechIT and deployed across custom Vercel subdomains."
+        path="/projects"
+      />
       
       {/* Featured Projects Showcase Component */}
       <FeaturedProjects />

@@ -4,10 +4,17 @@ import { ScrollStory } from '../components/sections/ScrollStory';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from '../router/Router';
 import { Button } from '../components/UI/Button';
+import { SEOHead } from '../components/seo/SEOHead';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const ProcessPage: React.FC = () => {
   return (
     <div className="space-y-12 pb-16">
+      <SEOHead
+        title={`7-Step Software Engineering Process — ${SITE_CONFIG.SITE_NAME}`}
+        description="See how RajTechIT takes your web project from technical discovery and UI design to clean TypeScript code, Vercel edge deployment, and SLA support."
+        path="/process"
+      />
       
       {/* 1. 7-Step Process Pipeline */}
       <Process />

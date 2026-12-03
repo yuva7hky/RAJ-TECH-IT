@@ -4,10 +4,17 @@ import { Phone, Mail, MessageSquare, ArrowRight } from 'lucide-react';
 import { Link } from '../router/Router';
 import { Button } from '../components/UI/Button';
 import { GlassCard } from '../components/UI/GlassCard';
+import { SEOHead } from '../components/seo/SEOHead';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const FounderPage: React.FC = () => {
   return (
     <div className="space-y-12 pb-16">
+      <SEOHead
+        title={`Meet Founder ${SITE_CONFIG.FOUNDER_DISPLAY_NAME} — ${SITE_CONFIG.FOUNDER_ROLE} at ${SITE_CONFIG.SITE_NAME}`}
+        description="Connect directly with RajTechIT founder Yuvaraj M. Learn about our handcrafted engineering standards, direct communication model, and project leadership."
+        path="/founder"
+      />
 
       {/* 1. Founder Section Component */}
       <Founder />

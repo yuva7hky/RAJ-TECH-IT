@@ -4,10 +4,17 @@ import { WhyChooseUs } from '../components/sections/WhyChooseUs';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from '../router/Router';
 import { Button } from '../components/UI/Button';
+import { SEOHead } from '../components/seo/SEOHead';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const ServicesPage: React.FC = () => {
   return (
     <div className="space-y-12 pb-16">
+      <SEOHead
+        title={`Web Development & AI Software Services — ${SITE_CONFIG.SITE_NAME}`}
+        description="Explore custom website development, SaaS web apps, AI integrations, workflow automation, and UI/UX engineering services delivered by RajTechIT."
+        path="/services"
+      />
       
       {/* 1. Complete Services Engine */}
       <Services />

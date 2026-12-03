@@ -4,10 +4,17 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Cpu } from 'lucide-react';
 import { Link } from '../router/Router';
 import { Button } from '../components/UI/Button';
 import { GlassCard } from '../components/UI/GlassCard';
+import { SEOHead } from '../components/seo/SEOHead';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export const TechStackPage: React.FC = () => {
   return (
     <div className="space-y-12 pb-16">
+      <SEOHead
+        title={`Modern Web & AI Tech Stack — ${SITE_CONFIG.SITE_NAME}`}
+        description="Inspect the production tech stack powering RajTechIT projects: React, TypeScript, Next.js, Tailwind CSS, Node.js, Framer Motion, and Vercel edge cloud."
+        path="/tech-stack"
+      />
       
       {/* 1. Tech Stack Radar & Filters */}
       <TechStack />
