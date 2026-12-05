@@ -152,7 +152,7 @@ TXT  | @           | google-site-verification=YOUR_UNIQUE_VERIFICATION_TOKEN`,
         ],
         bullets: [
           'Confirm every link in the main navigation bar and footer resolves to a complete, useful page with zero "Under Construction" notices.',
-          'Ensure your brand name, official email (`rajtechit.01@gmail.com`), and founder details match consistently across About, Contact, Privacy Policy, and Terms.',
+          'Ensure your brand name, official email (`rajtechit.in@gmail.com`), and founder details match consistently across About, Contact, Privacy Policy, and Terms.',
           'Verify that your Guides & Tutorials section is visible directly from the top navigation menu so human reviewers immediately see your original editorial depth.',
           'Make sure there are no third-party ad network scripts, aggressive popups, or broken redirects interfering with page rendering.',
         ],

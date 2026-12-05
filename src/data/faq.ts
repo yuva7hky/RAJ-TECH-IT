@@ -39,7 +39,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-6',
     question: 'How do we get started with Raj Tech IT?',
-    answer: 'Simply fill out our contact form or send an email to rajtechit.01@gmail.com. We will schedule a free 30-minute technical discovery call to review your goals and deliver a detailed scope proposal within 48 hours.',
+    answer: 'Simply fill out our contact form or send an email to rajtechit.in@gmail.com. We will schedule a free 30-minute technical discovery call to review your goals and deliver a detailed scope proposal within 48 hours.',
     category: 'Onboarding',
   },
 ];

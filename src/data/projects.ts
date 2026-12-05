@@ -4,11 +4,21 @@ import jioImg from '../assets/Jio_Menswear.png';
 
 export type ProjectBadgeType = 'Web App' | 'Client Demo' | 'Freelance Project';
 
+export interface ProjectVisualPreview {
+  badge: string;
+  headline: string;
+  subheadline: string;
+  highlights: string[];
+  footerLabel: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
   projectType: ProjectBadgeType;
+  badgeLabel?: string;
+  ctaLabel?: string;
   category: string;
   description: string;
   tags: string[];
@@ -18,58 +28,61 @@ export interface ProjectItem {
   githubUrl?: string;
   gradient?: string;
   codeSnippet?: string;
+  visualPreview?: ProjectVisualPreview;
   previewImage?: string;
   imageAlt?: string;
+  imageFit?: 'contain' | 'cover-top';
 }
 
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: 'couplesgame',
-    title: 'CouplesGame',
-    subtitle: 'Interactive Couple Quiz, Truth & Dare & Bond Builder Web App',
-    projectType: 'Web App',
-    category: 'Interactive Web App',
-    subdomainBadge: 'couplesgame.rajtechit.in',
-    description:
-      'Fast, mobile-first interactive web app built for couples to play curated conversation rounds, memory challenges, and real-time card prompts — engineered for viral Instagram Reels traffic and instant mobile browser play without app installs.',
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Mobile First', 'Subdomain App'],
-    metrics: [
-      { label: 'Load Speed', value: '0.4s' },
-      { label: 'Mobile UX', value: '100%' },
-      { label: 'Host', value: 'Vercel Edge' },
-    ],
-    liveUrl: 'https://couplesgame.rajtechit.in',
-    gradient: 'from-rose-500/20 via-pink-500/15 to-blue-500/10',
-    codeSnippet: `const session = createCoupleRoom({
-  deck: 'Deep Connection & Fun Prompts',
-  players: 2,
-  instantPlay: true,
-  host: 'couplesgame.rajtechit.in'
-});
-session.startRound();`,
-  },
-  {
     id: '2gether',
-    title: '2gether',
-    subtitle: 'Shared Relationship Space & Interactive Mini Tools Hub',
+    title: '2GETHER',
+    subtitle: '2-Player Virtual Cinema & Private Movie Theatre Web App',
     projectType: 'Web App',
-    category: 'Digital Product',
+    ctaLabel: 'Launch Web App',
+    category: 'Interactive Web App',
     subdomainBadge: '2gether.rajtechit.in',
     description:
-      'Clean, lightweight web application deployed on a dedicated rajtechit.in subdomain, offering shared checklists, countdown timers, and interactive relationship widgets designed for zero-friction mobile sharing.',
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Subdomain App'],
+      'Cozy virtual cinema built for two players — watch movies together in sync from plush velvet seats with real-time P2P voice chat, private room codes, and zero-install browser playback.',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'WebRTC P2P', 'Subdomain App'],
     metrics: [
-      { label: 'Core Vitals', value: '99/100' },
-      { label: 'Bundle Size', value: 'Lightweight' },
+      { label: 'Sync Engine', value: 'WebRTC P2P' },
+      { label: 'Setup', value: 'Zero-Install' },
       { label: 'SSL / Edge', value: 'Auto TLS' },
     ],
     liveUrl: 'https://2gether.rajtechit.in',
-    gradient: 'from-blue-600/25 via-cyan-500/15 to-indigo-600/10',
-    codeSnippet: `const workspace = initSharedSpace({
-  subdomain: '2gether.rajtechit.in',
-  modules: ['Milestones', 'DatePlanner', 'MoodCheck'],
-  syncMode: 'Instant Local + Cloud'
-});`,
+    gradient: 'from-rose-600/25 via-amber-500/15 to-slate-900/20',
+    visualPreview: {
+      badge: 'PRIVATE 2-PLAYER VIRTUAL CINEMA',
+      headline: 'Two Hearts. One Theatre. One Movie.',
+      subheadline:
+        'Step inside a cozy private screening room with synchronized playback, plush velvet seating, and crystal-clear P2P voice chat.',
+      highlights: ['Synchronized Screening', 'P2P Voice Chat', 'Private Room Codes'],
+      footerLabel: 'Live Subdomain: 2gether.rajtechit.in',
+    },
+  },
+  {
+    id: 'mithu-homemade-cakes',
+    title: 'Mithu Homemade Cakes',
+    subtitle: 'Custom Homemade Bakery & Online Cake Ordering Website',
+    projectType: 'Freelance Project',
+    badgeLabel: 'CLIENT PROJECT',
+    ctaLabel: 'Visit Website',
+    category: 'E-Commerce & Local Brand',
+    description:
+      'Responsive bakery storefront designed for Mithu Homemade Cakes, showcasing custom birthday cakes, brownies, menu pricing, and instant WhatsApp order integration for local customers.',
+    tags: ['React', 'Tailwind CSS', 'Responsive UI', 'WhatsApp Ordering', 'Vercel'],
+    metrics: [
+      { label: 'Mobile UX', value: 'First-Class' },
+      { label: 'Ordering', value: 'WhatsApp' },
+      { label: 'Hosting', value: 'Vercel Edge' },
+    ],
+    liveUrl: 'https://mithu-homemade-cakes.vercel.app/',
+    gradient: 'from-rose-500/25 via-pink-400/20 to-amber-500/10',
+    previewImage: '/images/mithu-cakes.png',
+    imageAlt: 'Mithu Homemade Cakes - Custom Homemade Bakery & Online Cake Ordering Website',
+    imageFit: 'cover-top',
   },
   {
     id: 'eyelux-optics',

@@ -30,7 +30,7 @@ export const SITE_CONFIG = {
   FOUNDER_ROLE: 'Founder & Chief Architect',
   LOCATION: 'India',
 
-  CONTACT_EMAIL: 'rajtechit.01@gmail.com',
+  CONTACT_EMAIL: 'rajtechit.in@gmail.com',
   CONTACT_PHONE: '+91 9442812481',
   CONTACT_PHONE_RAW: '9442812481',
   WHATSAPP_URL: 'https://wa.me/919442812481',
@@ -51,7 +51,6 @@ export const SITE_CONFIG = {
   },
 
   SUBDOMAIN_APPS: [
-    'couplesgame.rajtechit.in',
     '2gether.rajtechit.in',
   ],
 

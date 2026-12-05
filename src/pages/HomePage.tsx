@@ -145,26 +145,50 @@ export const HomePage: React.FC = () => {
           {previewProjects.map((project) => (
             <GlassCard key={project.id} className="p-6 border-[#DCE7F1] flex flex-col justify-between group shadow-sm hover:shadow-md transition-all">
               <div className="space-y-4">
-                {project.previewImage && (
+                {project.previewImage ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block rounded-xl overflow-hidden bg-slate-900/5 border border-[#E2EBF4] p-2 hover:border-[#0878F9]/40 transition-colors"
+                    className={`block rounded-xl overflow-hidden bg-slate-900/5 border border-[#E2EBF4] hover:border-[#0878F9]/40 transition-colors ${
+                      project.imageFit === 'cover-top' ? 'p-0' : 'p-2'
+                    }`}
                     title={`Open ${project.title} live website`}
                   >
                     <img
                       src={project.previewImage}
                       alt={project.imageAlt || project.title}
                       loading="lazy"
-                      className="w-auto h-48 max-w-full object-contain mx-auto rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                      className={
+                        project.imageFit === 'cover-top'
+                          ? 'w-full h-48 object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]'
+                          : 'w-auto h-48 max-w-full object-contain mx-auto rounded-lg transition-transform duration-300 group-hover:scale-[1.02]'
+                      }
                     />
                   </a>
-                )}
+                ) : project.visualPreview ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded-xl overflow-hidden bg-gradient-to-br from-[#1A0B16] via-[#2D0E22] to-[#120714] border border-rose-900/40 p-5 h-48 flex flex-col items-center justify-center text-center text-white hover:border-[#0878F9]/50 transition-colors"
+                    title={`Open ${project.title} live website`}
+                  >
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-rose-200 bg-rose-500/20 border border-rose-400/30 px-2.5 py-0.5 rounded-full mb-2">
+                      {project.visualPreview.badge}
+                    </span>
+                    <span className="font-display font-black text-2xl tracking-tight text-white">
+                      {project.title}
+                    </span>
+                    <span className="text-xs font-semibold text-amber-200 mt-1">
+                      {project.visualPreview.headline}
+                    </span>
+                  </a>
+                ) : null}
 
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono font-bold text-[#0878F9] bg-blue-50 border border-blue-200 px-3 py-1 rounded-full uppercase">
-                    {project.projectType}
+                    {project.badgeLabel || project.projectType}
                   </span>
                   <span className="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded border border-emerald-200 font-bold">
                     LIVE

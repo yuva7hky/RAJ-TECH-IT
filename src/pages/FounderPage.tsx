@@ -57,14 +57,14 @@ export const FounderPage: React.FC = () => {
             </a>
 
             <a
-              href="mailto:rajtechit.01@gmail.com"
+              href={`mailto:${SITE_CONFIG.CONTACT_EMAIL}`}
               className="p-5 rounded-2xl bg-[#F8FAFD] border border-[#DCE7F1] hover:border-[#BFDBFE] transition-all text-center flex flex-col items-center gap-2 group"
             >
               <div className="w-12 h-12 rounded-xl bg-blue-100 text-[#0878F9] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                 <Mail className="w-6 h-6" />
               </div>
               <div className="text-sm font-bold text-[#102A43]">Official Email</div>
-              <div className="text-xs font-mono text-[#0878F9] truncate max-w-full">rajtechit.01@gmail.com</div>
+              <div className="text-xs font-mono text-[#0878F9] truncate max-w-full">{SITE_CONFIG.CONTACT_EMAIL}</div>
             </a>
           </div>
 
