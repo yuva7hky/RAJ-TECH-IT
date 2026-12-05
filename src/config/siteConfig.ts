@@ -56,8 +56,7 @@ export const SITE_CONFIG = {
   ],
 
   ADSENSE: {
-    // Add your Google AdSense Publisher ID here once approved (e.g. 'ca-pub-xxxxxxxxxxxxxxxx')
-    publisherId: '',
+    publisherId: 'ca-pub-5025470314488053',
   },
 } as const;
 
